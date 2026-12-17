@@ -1,0 +1,20 @@
+# Unity'nin kendiliğinden oluşturduğu klasörler
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+
+# Kod editörü dosyaları
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+
+# Teslim dosyaları
+*.zip
