@@ -73,9 +73,10 @@ public class BuildManager : MonoBehaviour
             ClearSelection();
         }
 
-        if (mouse.leftButton.wasPressedThisFrame && hoveredSpot != null && selectedIndex >= 0)
+        if (mouse.leftButton.wasPressedThisFrame && hoveredSpot != null )
         {
-            TryPlace(hoveredSpot);
+           if (selectedIndex>=0) TryPlace(hoveredSpot);
+           else if (!hoveredSpot.IsEmpty()) TryUpgrade(hoveredSpot.CurrentUnit);
         }
     }
 
@@ -159,6 +160,24 @@ public class BuildManager : MonoBehaviour
         SoundManager.Instance.Play(placeSound);
         UIManager.Instance.ShowMessage(prefab.unitName + " yerleştirildi");
         ClearSelection();
+    }
+    void TryUpgrade(Unit unit)
+    {
+        if (!unit.CanUpgrade())
+        {
+            UIManager.Instance.ShowMessage(unit.unitName + "zaten en üst seviyede");
+            return;
+        }
+        int price = unit.UpgradeCost();
+        if (!GameManager.Instance.SpendGold(price))
+        {
+            UIManager.Instance.ShowMessage("yükseltme için " + price + "altın lazım");
+            return;
+
+        }
+        unit.Upgrade();
+        SoundManager.Instance.Play(placeSound);
+        UIManager.Instance.ShowMessage(unit.unitName + " seviye " + unit.level + " oldu!");
     }
 
     // Haritadaki bütün birimleri döndürür.

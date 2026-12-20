@@ -21,7 +21,9 @@ public class Unit : MonoBehaviour
 
     [Header("Sadece rahip")]
     public float speedBonus = 0.4f;    // 0.4 = saldırı hızı yüzde 40 artar
-
+    [Header("Seviye")]
+    public int level = 1;
+    public int maxLevel = 3;
     [Header("Bağlantılar")]
     public GameObject projectilePrefab;  // Sadece uzaktan saldıranlarda
     public GameObject slashEffect;       // Sadece şövalyede
@@ -128,4 +130,23 @@ public class Unit : MonoBehaviour
             unit.buffIcon.SetActive(unit.activeBonus > 0f && unit.type != UnitType.Support);
         }
     }
+    public bool CanUpgrade()
+    {
+        return level < maxLevel;
+    }
+    public int UpgradeCost()
+    {
+        return cost * level;
+    }
+    
+    public void Upgrade()
+    {
+        level++;
+        damage =Mathf.RoundToInt(damage * 1.5f);
+        range += 0.3f;
+        speedBonus += 0.15f;
+        normalScale *= 1.1f;
+        RefreshAllBonuses();
+    }
+
 }
